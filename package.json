@@ -1,0 +1,24 @@
+{
+  "name": "pwa-kit",
+  "version": "0.1.0",
+  "description": "前端多仓共享基建：CSP 内联脚本哈希门禁 + 配置驱动的版本单一源 bump。",
+  "type": "module",
+  "bin": {
+    "pwa-kit-check-csp": "./check-csp.mjs",
+    "pwa-kit-bump": "./bump.mjs"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./check-csp": "./check-csp.mjs",
+    "./bump": "./bump.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "check-csp.mjs",
+    "bump.mjs",
+    "README.md",
+    "SW-CONVENTIONS.md",
+    "templates"
+  ],
+  "license": "MIT"
+}

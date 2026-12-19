@@ -1,0 +1,21 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # 轻量门禁：各仓按实际命令保留其一（lint/unit/svelte-check 等）。
+      # 重门禁（verify/audit/e2e，需浏览器或真实数据）建议改为单独 nightly + workflow_dispatch，
+      # 并配离线 fixture，避免 CI 无外网时假红。
+      - name: check
+        run: npm run check

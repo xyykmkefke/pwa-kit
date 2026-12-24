@@ -20,5 +20,9 @@
     "SW-CONVENTIONS.md",
     "templates"
   ],
+  "scripts": {
+    "check": "node --check index.mjs && node --check check-csp.mjs && node --check bump.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
   "license": "MIT"
 }

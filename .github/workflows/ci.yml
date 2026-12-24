@@ -1,0 +1,29 @@
+name: ci
+
+# pwa-kit 自身门禁：无第三方依赖，不跑 npm ci（本仓没有 lockfile），只用 node 内置模块。
+# 覆盖两件事：① 三个入口文件语法有效；② checkCsp / bump 的行为契约（tests/*.test.mjs）。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Behaviour contract tests
+        run: npm test
